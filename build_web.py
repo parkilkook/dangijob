@@ -17,15 +17,15 @@ HEAD = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="단기일자리">
+<meta name="apple-mobile-web-app-title" content="새일열기">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
 """
 
 MANIFEST = {
-    "name": "용인·수원 단기일자리 찾기",
-    "short_name": "단기일자리",
+    "name": "새일열기 - 용인·수원 단기일자리 찾기",
+    "short_name": "새일열기",
     "start_url": "./",
     "display": "standalone",
     "background_color": "#ffffff",

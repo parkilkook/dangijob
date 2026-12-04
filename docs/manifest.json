@@ -1,6 +1,6 @@
 {
- "name": "용인·수원 단기일자리 찾기",
- "short_name": "단기일자리",
+ "name": "새일열기 - 용인·수원 단기일자리 찾기",
+ "short_name": "새일열기",
  "start_url": "./",
  "display": "standalone",
  "background_color": "#ffffff",
