@@ -1,0 +1,424 @@
+<title>용인·수원 단기알바 검색기</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: calm, friendly, few choices for someone with little energy
+   IDEA a neighbourhood job-board with six ready-made slips: tap one, open the site
+   PICTURE six large preset cards; the chosen one feeds a sticky search slip with site buttons
+   COLOUR deep pine header band, white paper, coral for warnings and the chosen card
+   TYPE Noto Sans KR 900 display + Noto Sans KR text
+   LAYOUT laptop: cards left, sticky slip right; phone: region switch, cards, slip bar at bottom */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1714);--ink:light-dark(#14201b,#e8f0ec);--soft:light-dark(#56675f,#a6b8af);--pine:#0f5a43;--pine2:light-dark(#e7f3ee,#16241f);--line:light-dark(#d6e2dc,#2a3a33);--coral:light-dark(#d9483a,#ff7a63);--paper:light-dark(#ffffff,#15201c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(20px,3vw,36px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header.band{background:var(--pine);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(22px,4vw,40px))}
+h1{font-weight:900;font-size:clamp(28px,4.4vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 6px}
+header p{margin:0 0 16px;color:#d4ece2;max-width:62ch}
+.regbox{margin:0 0 16px}
+.reglabel{margin:0 0 6px;font-size:16px;font-weight:700}
+.reglabel span{font-weight:400;font-size:14px;color:var(--soft);margin-left:6px}
+.seg{display:flex;background:var(--pine2);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{font:inherit;font-size:16px;min-height:44px;padding:6px 14px;border:0;border-radius:9px;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--pine);color:#fff;font-weight:700}
+.grid{display:grid;gap:clamp(18px,3vw,32px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:880px){.grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.slipcol{position:sticky;top:16px;align-self:start}}
+h2{font-size:20px;font-weight:900;letter-spacing:-.01em;margin:0 0 12px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:600px) and (max-width:879px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{font:inherit;text-align:left;cursor:pointer;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);padding:14px 14px 12px;min-height:112px;display:flex;flex-direction:column;gap:4px}
+.card b{font-size:19px;font-weight:900;letter-spacing:-.01em;line-height:1.2}
+.card span{font-size:14px;color:var(--soft);line-height:1.4}
+.card:hover{border-color:var(--pine)}
+.card[aria-pressed=true]{border:2px solid var(--coral);padding:13px 13px 11px;background:color-mix(in srgb,var(--coral) 6%,var(--paper))}
+.card:focus-visible,.go a:focus-visible,.seg button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.slip{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
+.slip small{color:var(--soft);font-size:14px}
+.q{font-size:clamp(24px,3vw,32px);font-weight:900;line-height:1.15;letter-spacing:-.02em;margin:2px 0 4px;overflow-wrap:anywhere}
+.where{font-size:15px;color:var(--soft);margin:0 0 14px}
+.slipopts{display:grid;gap:2px;margin:0 0 12px;font-size:15px}
+.slipopts label{display:flex;align-items:center;gap:8px;min-height:36px;cursor:pointer}
+.slipopts input{width:20px;height:20px;accent-color:var(--pine)}
+.go{display:grid;gap:10px}
+.go a{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:56px;padding:10px 16px;border-radius:11px;text-decoration:none;color:#fff;background:var(--pine);font-weight:700;font-size:17px}
+.go a em{font-style:normal;font-weight:400;font-size:13px;opacity:.88;text-align:right}
+.go a.alt{background:var(--pine2);color:var(--ink);border:1px solid var(--line)}
+.go a:hover{filter:brightness(1.1)}
+.tip{margin:12px 0 0;font-size:14px;color:var(--soft)}
+details{margin-top:22px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper)}
+summary{cursor:pointer;font-weight:700;font-size:16px;min-height:28px}
+.own{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.own input{flex:1 1 12em;font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.own button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--pine);color:#fff;font-weight:700;cursor:pointer}
+.small{font-size:14px;color:var(--soft);margin:8px 0 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}
+.steps li{counter-increment:s;background:var(--pine2);border-radius:12px;padding:14px 16px 14px 54px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--pine);color:#fff;font-weight:900;display:grid;place-items:center}
+.steps b{display:block}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:10px}
+.links a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;background:var(--paper)}
+.links a b{display:block;font-size:16px}
+.links a span{font-size:14px;color:var(--soft)}
+.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(18em,1fr))}
+.warn{border-left:4px solid var(--coral);background:color-mix(in srgb,var(--coral) 7%,var(--bg));padding:14px 16px;border-radius:0 10px 10px 0}
+.warn ul,.note ul{margin:6px 0 0;padding-left:20px}
+.warn li,.note li{margin:3px 0}
+.pubh{font-size:17px;font-weight:900;margin:0 0 8px}
+.pub{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,20em),1fr))}
+.pub .links{grid-template-columns:minmax(0,1fr)}
+.pubtop{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.upd{font-size:14px;color:var(--soft)}
+.ptabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.ptabs button{font:inherit;font-size:16px;min-height:48px;padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;font-weight:700}
+.ptabs button em{font-style:normal;font-weight:400;color:var(--soft);margin-left:6px}
+.ptabs button[aria-selected=true]{background:var(--pine);border-color:var(--pine);color:#fff}
+.ptabs button[aria-selected=true] em{color:#d4ece2}
+.popts{display:flex;flex-wrap:wrap;gap:6px 18px;margin:4px 0 12px;font-size:15px}
+.popts label{display:flex;align-items:center;gap:6px;min-height:36px;cursor:pointer}
+.popts input{width:20px;height:20px;accent-color:var(--pine)}
+.plist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.plist li{padding:12px 2px;border-bottom:1px solid var(--line)}
+.plist a.pt{color:var(--ink);font-weight:700;font-size:17px;line-height:1.4;text-decoration:none;overflow-wrap:anywhere}
+.plist a.pt:hover{text-decoration:underline;text-decoration-color:var(--coral)}
+.plist li.closed a.pt{color:var(--soft);font-weight:500}
+.pm{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:4px;font-size:14px;color:var(--soft)}
+.pm b{color:var(--ink);font-weight:700;white-space:nowrap}
+.pm b.soon{color:var(--coral)}
+.tag{font-size:12.5px;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.tag.short{background:var(--pine2);color:var(--ink);border:1px solid var(--line)}
+.tag.near{background:color-mix(in srgb,var(--coral) 12%,var(--bg));color:var(--ink)}
+.tag.cl{background:var(--line);color:var(--soft)}
+.boards{margin-top:16px}
+.refbtn{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--pine);color:#fff;cursor:pointer;margin-left:auto}
+.refbtn:disabled{opacity:.6;cursor:wait}
+.boards .links{margin-top:12px}
+.hg{background:var(--pine2);margin-bottom:clamp(20px,3vw,36px)}
+.hggrid{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:880px){.hggrid{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}}
+.hgcol{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+.hgopt{display:flex;align-items:center;gap:8px;min-height:36px;font-size:15px;cursor:pointer;margin-bottom:6px}
+.hgopt input{width:20px;height:20px;accent-color:var(--pine)}
+.hgshops{grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr))}
+.links a.alt{background:var(--pine2)}
+.dgsec{padding-top:0}
+.dglinks{grid-template-columns:repeat(auto-fit,minmax(min(100%,11em),1fr))}
+.note{background:var(--pine2);padding:14px 16px;border-radius:10px}
+footer{color:var(--soft);font-size:13px}
+</style>
+
+<header class="band">
+  <div class="wrap">
+    <h1>용인·수원 단기알바 검색기</h1>
+    <p>알바 추천 검색, 동네별 알바, 시청·공공기관 단기 일자리를 한곳에 모았습니다. 몸에 부담이 적은 일을 앞에 두었습니다.</p>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap grid">
+    <section>
+      <h2>추천 검색</h2>
+      <div class="regbox">
+        <p class="reglabel">지역 선택 <span>추천 검색에만 적용됩니다</span></p>
+        <div class="seg" id="region" role="group" aria-label="추천 검색 지역 선택"></div>
+      </div>
+      <div class="cards" id="cards"></div>
+      <details id="ownbox">
+        <summary>직접 고르기</summary>
+        <div class="own">
+          <label for="ownkw" style="position:absolute;left:-9999px">찾을 일</label>
+          <input id="ownkw" placeholder="찾을 일 (예: 도서관, 카페, 학원)" autocomplete="off">
+          <button id="ownbtn" type="button">이걸로 찾기</button>
+        </div>
+        <p class="small">시험감독·자료입력·조사원·아이돌봄·등하원은 알바몬·알바천국에 이 지역 공고가 거의 없어 추천에서 뺐습니다(아이돌봄은 정부 아이돌봄서비스·맘시터 같은 곳에서 찾습니다).</p>
+      </details>
+    </section>
+
+    <aside class="slipcol">
+      <div class="slip" aria-live="polite">
+        <small>지금 찾는 일</small>
+        <div class="q" id="q"></div>
+        <p class="where" id="where"></p>
+        <div class="slipopts"><label><input type="checkbox" id="optEx"> 힘든 일 빼기 (물류·야간·배달 등)</label><label><input type="checkbox" id="optSp"> 하루~1개월 단기만 <small style="color:var(--soft)">(켜면 공고가 많이 줄어요)</small></label></div>
+        <div class="go" id="go"></div>
+        <p class="tip">알바몬은 동네·힘든 일 빼기·기간 조건이 모두 걸려서 가장 정확합니다. 알바천국은 동네만 걸리고, 목록 위쪽에 물류 광고가 붙을 수 있습니다.</p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<section class="band dgsec" id="daangn">
+  <div class="wrap">
+    <div class="pubtop"><h2>당근 알바 동네 둘러보기</h2><span class="upd">동네 사람이 올리는 몇 시간짜리 일</span></div>
+    <p class="small" style="margin:-4px 0 12px">당근 알바는 검색어를 정확히 맞추지 못해서, 동네를 골라 올라온 공고를 훑어보는 용도로 씁니다. 처음 열 때 화면에서 ‘내 동네’를 한 번 골라 주세요. 행궁동·아주대·광교 쪽 동네는 아래 칸에 따로 있습니다.</p>
+    <div class="links dglinks">
+          <a href="https://www.daangn.com/kr/jobs/?in=%EA%B8%B0%ED%9D%A5%EA%B5%AC-1676" target="_blank" rel="noopener"><b>용인 기흥구</b><span>동네 가게·이웃의 짧은 일</span></a>
+          <a href="https://www.daangn.com/kr/jobs/?in=%EC%88%98%EC%A7%80%EA%B5%AC-1688" target="_blank" rel="noopener"><b>용인 수지구</b><span>동네 가게·이웃의 짧은 일</span></a>
+          <a href="https://www.daangn.com/kr/jobs/?in=%EC%B2%98%EC%9D%B8%EA%B5%AC-1664" target="_blank" rel="noopener"><b>용인 처인구</b><span>동네 가게·이웃의 짧은 일</span></a>
+          <a href="https://www.daangn.com/kr/jobs/?in=%EC%98%81%ED%86%B5%EA%B5%AC-1293" target="_blank" rel="noopener"><b>수원 영통구</b><span>동네 가게·이웃의 짧은 일</span></a>
+          <a href="https://www.daangn.com/kr/jobs/?in=%ED%8C%94%EB%8B%AC%EA%B5%AC-1282" target="_blank" rel="noopener"><b>수원 팔달구</b><span>동네 가게·이웃의 짧은 일</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band hg" id="hg">
+  <div class="wrap">
+    <div class="pubtop"><h2>화성행궁 주변 일자리</h2><span class="upd">수원 팔달구 행궁동·지동 일대</span></div>
+    <p class="small" style="margin:-4px 0 14px">행궁·미술관·미디어센터 같은 기관과 단체의 공고, 행궁동 가게들의 알바를 나눠서 봅니다.</p>
+    <div class="hggrid">
+      <div class="hgcol">
+        <h3 class="pubh">기관·단체 공고</h3>
+        <label class="hgopt"><input type="checkbox" id="hgClosed"> 마감된 공고도 보기</label>
+        <ol class="plist" id="hglist"></ol>
+        <p class="small" id="hgempty" hidden>지금 접수 중인 공고가 없습니다.</p>
+        <details class="boards"><summary>게시판 바로가기</summary><div class="links">
+          <a href="https://www.swcf.or.kr/?p=116" target="_blank" rel="noopener"><b>수원문화재단 채용</b><span>화성행궁·전통문화관·미디어센터 운영</span></a>
+          <a href="https://suma.suwon.go.kr/news/news_list.do" target="_blank" rel="noopener"><b>수원시립미술관 새 소식</b><span>행궁 본관 고시·공고</span></a>
+          <a href="https://www.swmedia.or.kr/BBS001/1/list.do" target="_blank" rel="noopener"><b>수원시미디어센터 공지</b><span>강사·모집 공고</span></a>
+          <a href="https://www.suwon.go.kr/web/saeallOfr/BD_ofrList.do?q_searchKey=SJ&amp;q_searchVal=%ED%96%89%EA%B6%81" target="_blank" rel="noopener"><b>수원시 고시공고 ‘행궁’</b><span>행궁동·화성 관련 공고</span></a>
+        </div></details>
+      </div>
+      <div class="hgcol">
+        <h3 class="pubh">행궁동 가게 알바</h3>
+        <p class="small" style="margin:0 0 10px">알바몬은 행궁 일대 14개 동으로 좁혀 검색하고, 물류·야간·배달 같은 일은 뺍니다.</p>
+        <div class="links hgshops">
+          <a class="" href="https://www.albamon.com/jobs/area?areas=B2000270,B2000050,B2000130,B2000190,B2000030,B2000040,B2000100,B2000110,B2000120,B2000180,B2000210,B2000220,B2000230,B2000200&amp;excludeKeywords=%EB%AC%BC%EB%A5%98%2C%EC%95%BC%EA%B0%84%2C%EC%83%81%ED%95%98%EC%B0%A8%2C%ED%94%BC%ED%82%B9%2C%ED%83%9D%EB%B0%B0%2C%EC%BF%A0%ED%8C%A1%2C%EC%A7%80%EA%B2%8C%EC%B0%A8%2C%EC%84%9D%EA%B0%84%2C%EB%B0%B0%EC%86%A1%2C%EB%B0%B0%EB%8B%AC%2C%EC%83%9D%EC%82%B0%EC%A7%81%2C%EA%B3%B5%EC%9E%A5%2C%EA%B1%B4%EC%84%A4" target="_blank" rel="noopener"><b>행궁 일대 전체</b><span>알바몬 · 행궁동·지동 등 14개 동, 힘든 일 뺌</span></a>
+          <a class="" href="https://www.albamon.com/total-search?keyword=%EC%B9%B4%ED%8E%98&amp;areas=B2000270,B2000050,B2000130,B2000190,B2000030,B2000040,B2000100,B2000110,B2000120,B2000180,B2000210,B2000220,B2000230,B2000200&amp;excludeKeywords=%EB%AC%BC%EB%A5%98%2C%EC%95%BC%EA%B0%84%2C%EC%83%81%ED%95%98%EC%B0%A8%2C%ED%94%BC%ED%82%B9%2C%ED%83%9D%EB%B0%B0%2C%EC%BF%A0%ED%8C%A1%2C%EC%A7%80%EA%B2%8C%EC%B0%A8%2C%EC%84%9D%EA%B0%84%2C%EB%B0%B0%EC%86%A1%2C%EB%B0%B0%EB%8B%AC%2C%EC%83%9D%EC%82%B0%EC%A7%81%2C%EA%B3%B5%EC%9E%A5%2C%EA%B1%B4%EC%84%A4" target="_blank" rel="noopener"><b>카페·디저트</b><span>행궁동 카페 주말·평일 파트</span></a>
+          <a class="" href="https://www.albamon.com/total-search?keyword=%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC&amp;areas=B2000270,B2000050,B2000130,B2000190,B2000030,B2000040,B2000100,B2000110,B2000120,B2000180,B2000210,B2000220,B2000230,B2000200&amp;excludeKeywords=%EB%AC%BC%EB%A5%98%2C%EC%95%BC%EA%B0%84%2C%EC%83%81%ED%95%98%EC%B0%A8%2C%ED%94%BC%ED%82%B9%2C%ED%83%9D%EB%B0%B0%2C%EC%BF%A0%ED%8C%A1%2C%EC%A7%80%EA%B2%8C%EC%B0%A8%2C%EC%84%9D%EA%B0%84%2C%EB%B0%B0%EC%86%A1%2C%EB%B0%B0%EB%8B%AC%2C%EC%83%9D%EC%82%B0%EC%A7%81%2C%EA%B3%B5%EC%9E%A5%2C%EA%B1%B4%EC%84%A4" target="_blank" rel="noopener"><b>베이커리</b><span>빵집·베이커리카페</span></a>
+          <a class="" href="https://www.albamon.com/total-search?keyword=%EC%A3%BC%EB%A7%90&amp;areas=B2000270,B2000050,B2000130,B2000190,B2000030,B2000040,B2000100,B2000110,B2000120,B2000180,B2000210,B2000220,B2000230,B2000200&amp;excludeKeywords=%EB%AC%BC%EB%A5%98%2C%EC%95%BC%EA%B0%84%2C%EC%83%81%ED%95%98%EC%B0%A8%2C%ED%94%BC%ED%82%B9%2C%ED%83%9D%EB%B0%B0%2C%EC%BF%A0%ED%8C%A1%2C%EC%A7%80%EA%B2%8C%EC%B0%A8%2C%EC%84%9D%EA%B0%84%2C%EB%B0%B0%EC%86%A1%2C%EB%B0%B0%EB%8B%AC%2C%EC%83%9D%EC%82%B0%EC%A7%81%2C%EA%B3%B5%EC%9E%A5%2C%EA%B1%B4%EC%84%A4" target="_blank" rel="noopener"><b>주말 파트</b><span>토·일만 하는 가게 일</span></a>
+          <a class="" href="https://www.albamon.com/total-search?keyword=%ED%8C%90%EB%A7%A4&amp;areas=B2000270,B2000050,B2000130,B2000190,B2000030,B2000040,B2000100,B2000110,B2000120,B2000180,B2000210,B2000220,B2000230,B2000200&amp;excludeKeywords=%EB%AC%BC%EB%A5%98%2C%EC%95%BC%EA%B0%84%2C%EC%83%81%ED%95%98%EC%B0%A8%2C%ED%94%BC%ED%82%B9%2C%ED%83%9D%EB%B0%B0%2C%EC%BF%A0%ED%8C%A1%2C%EC%A7%80%EA%B2%8C%EC%B0%A8%2C%EC%84%9D%EA%B0%84%2C%EB%B0%B0%EC%86%A1%2C%EB%B0%B0%EB%8B%AC%2C%EC%83%9D%EC%82%B0%EC%A7%81%2C%EA%B3%B5%EC%9E%A5%2C%EA%B1%B4%EC%84%A4" target="_blank" rel="noopener"><b>매장·판매</b><span>소품샵·매장 판매</span></a>
+          <a class="" href="https://www.albamon.com/total-search?keyword=%EC%88%99%EB%B0%95&amp;areas=B2000270,B2000050,B2000130,B2000190,B2000030,B2000040,B2000100,B2000110,B2000120,B2000180,B2000210,B2000220,B2000230,B2000200&amp;excludeKeywords=%EB%AC%BC%EB%A5%98%2C%EC%95%BC%EA%B0%84%2C%EC%83%81%ED%95%98%EC%B0%A8%2C%ED%94%BC%ED%82%B9%2C%ED%83%9D%EB%B0%B0%2C%EC%BF%A0%ED%8C%A1%2C%EC%A7%80%EA%B2%8C%EC%B0%A8%2C%EC%84%9D%EA%B0%84%2C%EB%B0%B0%EC%86%A1%2C%EB%B0%B0%EB%8B%AC%2C%EC%83%9D%EC%82%B0%EC%A7%81%2C%EA%B3%B5%EC%9E%A5%2C%EA%B1%B4%EC%84%A4" target="_blank" rel="noopener"><b>숙박·안내</b><span>호텔 프론트 등</span></a>
+          <a class="" href="https://www.albamon.com/total-search?keyword=%EC%9D%8C%EC%8B%9D%EC%A0%90&amp;areas=B2000270,B2000050,B2000130,B2000190,B2000030,B2000040,B2000100,B2000110,B2000120,B2000180,B2000210,B2000220,B2000230,B2000200&amp;excludeKeywords=%EB%AC%BC%EB%A5%98%2C%EC%95%BC%EA%B0%84%2C%EC%83%81%ED%95%98%EC%B0%A8%2C%ED%94%BC%ED%82%B9%2C%ED%83%9D%EB%B0%B0%2C%EC%BF%A0%ED%8C%A1%2C%EC%A7%80%EA%B2%8C%EC%B0%A8%2C%EC%84%9D%EA%B0%84%2C%EB%B0%B0%EC%86%A1%2C%EB%B0%B0%EB%8B%AC%2C%EC%83%9D%EC%82%B0%EC%A7%81%2C%EA%B3%B5%EC%9E%A5%2C%EA%B1%B4%EC%84%A4" target="_blank" rel="noopener"><b>음식점·식당</b><span>홀·주방 (서서 하는 일이 많음)</span></a>
+          <a class="alt" href="https://www.alba.co.kr/job/area/MainLocal?viewtype=L&amp;sidocd=031&amp;strAreaMulti=031%7C%7C%EC%88%98%EC%9B%90%EC%8B%9C%20%ED%8C%94%EB%8B%AC%EA%B5%AC%7C%7C%ED%96%89%EA%B6%81%EB%8F%99%2C031%7C%7C%EC%88%98%EC%9B%90%EC%8B%9C%20%ED%8C%94%EB%8B%AC%EA%B5%AC%7C%7C%EC%A7%80%EB%8F%99" target="_blank" rel="noopener"><b>알바천국 · 행궁동·지동</b><span>동 단위 전체 목록 (위쪽 광고 주의)</span></a>
+          <a class="alt" href="https://www.daangn.com/kr/jobs/?in=%ED%96%89%EA%B6%81%EB%8F%99-1292" target="_blank" rel="noopener"><b>당근 알바 · 행궁동</b><span>동네 가게 짧은 일 둘러보기</span></a>
+          <a class="alt" href="https://www.daangn.com/kr/jobs/?in=%EC%A7%80%EB%8F%99-1288" target="_blank" rel="noopener"><b>당근 알바 · 지동</b><span>지동시장·통닭거리 쪽</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band hg" id="ajou">
+  <div class="wrap">
+    <div class="pubtop"><h2>아주대·광교 주변 일자리</h2><span class="upd">우만동·원천동(아주대 삼거리) + 하동·이의동(광교)</span></div>
+    <p class="small" style="margin:-4px 0 14px">아주대 삼거리 상권, 아주대병원 안 매장, 광교중앙역·갤러리아·수원컨벤션센터 쪽 알바입니다. 알바몬은 네 동으로 좁혀 검색하고, 물류·야간·배달 같은 일은 뺍니다.</p>
+    <div class="hgcol">
+      <div class="links hgshops">
+          <a class="" href="https://www.albamon.com/jobs/area?areas=B2000160,B2010090,B2010100,B2010110&amp;excludeKeywords=%EB%AC%BC%EB%A5%98%2C%EC%95%BC%EA%B0%84%2C%EC%83%81%ED%95%98%EC%B0%A8%2C%ED%94%BC%ED%82%B9%2C%ED%83%9D%EB%B0%B0%2C%EC%BF%A0%ED%8C%A1%2C%EC%A7%80%EA%B2%8C%EC%B0%A8%2C%EC%84%9D%EA%B0%84%2C%EB%B0%B0%EC%86%A1%2C%EB%B0%B0%EB%8B%AC%2C%EC%83%9D%EC%82%B0%EC%A7%81%2C%EA%B3%B5%EC%9E%A5%2C%EA%B1%B4%EC%84%A4" target="_blank" rel="noopener"><b>아주대·광교 일대 전체</b><span>알바몬 · 우만동·원천동·하동·이의동, 힘든 일 뺌</span></a>
+          <a class="" href="https://www.albamon.com/total-search?keyword=%EC%A3%BC%EB%A7%90&amp;areas=B2000160,B2010090,B2010100,B2010110&amp;excludeKeywords=%EB%AC%BC%EB%A5%98%2C%EC%95%BC%EA%B0%84%2C%EC%83%81%ED%95%98%EC%B0%A8%2C%ED%94%BC%ED%82%B9%2C%ED%83%9D%EB%B0%B0%2C%EC%BF%A0%ED%8C%A1%2C%EC%A7%80%EA%B2%8C%EC%B0%A8%2C%EC%84%9D%EA%B0%84%2C%EB%B0%B0%EC%86%A1%2C%EB%B0%B0%EB%8B%AC%2C%EC%83%9D%EC%82%B0%EC%A7%81%2C%EA%B3%B5%EC%9E%A5%2C%EA%B1%B4%EC%84%A4" target="_blank" rel="noopener"><b>주말 파트</b><span>토·일만 하는 가게 일</span></a>
+          <a class="" href="https://www.albamon.com/total-search?keyword=%EA%B0%A4%EB%9F%AC%EB%A6%AC%EC%95%84&amp;areas=B2000160,B2010090,B2010100,B2010110&amp;excludeKeywords=%EB%AC%BC%EB%A5%98%2C%EC%95%BC%EA%B0%84%2C%EC%83%81%ED%95%98%EC%B0%A8%2C%ED%94%BC%ED%82%B9%2C%ED%83%9D%EB%B0%B0%2C%EC%BF%A0%ED%8C%A1%2C%EC%A7%80%EA%B2%8C%EC%B0%A8%2C%EC%84%9D%EA%B0%84%2C%EB%B0%B0%EC%86%A1%2C%EB%B0%B0%EB%8B%AC%2C%EC%83%9D%EC%82%B0%EC%A7%81%2C%EA%B3%B5%EC%9E%A5%2C%EA%B1%B4%EC%84%A4" target="_blank" rel="noopener"><b>갤러리아 광교</b><span>백화점 매장·카페·베이커리</span></a>
+          <a class="" href="https://www.albamon.com/total-search?keyword=%EC%B9%B4%ED%8E%98&amp;areas=B2000160,B2010090,B2010100,B2010110&amp;excludeKeywords=%EB%AC%BC%EB%A5%98%2C%EC%95%BC%EA%B0%84%2C%EC%83%81%ED%95%98%EC%B0%A8%2C%ED%94%BC%ED%82%B9%2C%ED%83%9D%EB%B0%B0%2C%EC%BF%A0%ED%8C%A1%2C%EC%A7%80%EA%B2%8C%EC%B0%A8%2C%EC%84%9D%EA%B0%84%2C%EB%B0%B0%EC%86%A1%2C%EB%B0%B0%EB%8B%AC%2C%EC%83%9D%EC%82%B0%EC%A7%81%2C%EA%B3%B5%EC%9E%A5%2C%EA%B1%B4%EC%84%A4" target="_blank" rel="noopener"><b>카페·디저트</b><span>아주대 삼거리·광교 카페</span></a>
+          <a class="" href="https://www.albamon.com/total-search?keyword=%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC&amp;areas=B2000160,B2010090,B2010100,B2010110&amp;excludeKeywords=%EB%AC%BC%EB%A5%98%2C%EC%95%BC%EA%B0%84%2C%EC%83%81%ED%95%98%EC%B0%A8%2C%ED%94%BC%ED%82%B9%2C%ED%83%9D%EB%B0%B0%2C%EC%BF%A0%ED%8C%A1%2C%EC%A7%80%EA%B2%8C%EC%B0%A8%2C%EC%84%9D%EA%B0%84%2C%EB%B0%B0%EC%86%A1%2C%EB%B0%B0%EB%8B%AC%2C%EC%83%9D%EC%82%B0%EC%A7%81%2C%EA%B3%B5%EC%9E%A5%2C%EA%B1%B4%EC%84%A4" target="_blank" rel="noopener"><b>베이커리</b><span>빵집·베이커리카페</span></a>
+          <a class="" href="https://www.albamon.com/total-search?keyword=%EB%A7%A4%EC%9E%A5&amp;areas=B2000160,B2010090,B2010100,B2010110&amp;excludeKeywords=%EB%AC%BC%EB%A5%98%2C%EC%95%BC%EA%B0%84%2C%EC%83%81%ED%95%98%EC%B0%A8%2C%ED%94%BC%ED%82%B9%2C%ED%83%9D%EB%B0%B0%2C%EC%BF%A0%ED%8C%A1%2C%EC%A7%80%EA%B2%8C%EC%B0%A8%2C%EC%84%9D%EA%B0%84%2C%EB%B0%B0%EC%86%A1%2C%EB%B0%B0%EB%8B%AC%2C%EC%83%9D%EC%82%B0%EC%A7%81%2C%EA%B3%B5%EC%9E%A5%2C%EA%B1%B4%EC%84%A4" target="_blank" rel="noopener"><b>매장·판매</b><span>광교 상가·편의점 매장</span></a>
+          <a class="" href="https://www.albamon.com/total-search?keyword=%EB%8B%A8%EA%B8%B0&amp;areas=B2000160,B2010090,B2010100,B2010110&amp;excludeKeywords=%EB%AC%BC%EB%A5%98%2C%EC%95%BC%EA%B0%84%2C%EC%83%81%ED%95%98%EC%B0%A8%2C%ED%94%BC%ED%82%B9%2C%ED%83%9D%EB%B0%B0%2C%EC%BF%A0%ED%8C%A1%2C%EC%A7%80%EA%B2%8C%EC%B0%A8%2C%EC%84%9D%EA%B0%84%2C%EB%B0%B0%EC%86%A1%2C%EB%B0%B0%EB%8B%AC%2C%EC%83%9D%EC%82%B0%EC%A7%81%2C%EA%B3%B5%EC%9E%A5%2C%EA%B1%B4%EC%84%A4" target="_blank" rel="noopener"><b>단기 일</b><span>하루~몇 주</span></a>
+          <a class="" href="https://www.albamon.com/total-search?keyword=%EC%A0%84%EC%8B%9C&amp;areas=B2000160,B2010090,B2010100,B2010110&amp;excludeKeywords=%EB%AC%BC%EB%A5%98%2C%EC%95%BC%EA%B0%84%2C%EC%83%81%ED%95%98%EC%B0%A8%2C%ED%94%BC%ED%82%B9%2C%ED%83%9D%EB%B0%B0%2C%EC%BF%A0%ED%8C%A1%2C%EC%A7%80%EA%B2%8C%EC%B0%A8%2C%EC%84%9D%EA%B0%84%2C%EB%B0%B0%EC%86%A1%2C%EB%B0%B0%EB%8B%AC%2C%EC%83%9D%EC%82%B0%EC%A7%81%2C%EA%B3%B5%EC%9E%A5%2C%EA%B1%B4%EC%84%A4" target="_blank" rel="noopener"><b>전시·행사</b><span>수원컨벤션센터 박람회 스태프</span></a>
+          <a class="" href="https://www.albamon.com/jobs/area?areas=B2000160,B2010090,B2010100,B2010110&amp;workTimeTypes=AM&amp;excludeKeywords=%EB%AC%BC%EB%A5%98%2C%EC%95%BC%EA%B0%84%2C%EC%83%81%ED%95%98%EC%B0%A8%2C%ED%94%BC%ED%82%B9%2C%ED%83%9D%EB%B0%B0%2C%EC%BF%A0%ED%8C%A1%2C%EC%A7%80%EA%B2%8C%EC%B0%A8%2C%EC%84%9D%EA%B0%84%2C%EB%B0%B0%EC%86%A1%2C%EB%B0%B0%EB%8B%AC%2C%EC%83%9D%EC%82%B0%EC%A7%81%2C%EA%B3%B5%EC%9E%A5%2C%EA%B1%B4%EC%84%A4" target="_blank" rel="noopener"><b>오전 파트</b><span>근무시간이 오전인 공고만</span></a>
+          <a class="" href="https://www.albamon.com/jobs/area?areas=B2000160,B2010090,B2010100,B2010110&amp;workTimeTypes=PM&amp;excludeKeywords=%EB%AC%BC%EB%A5%98%2C%EC%95%BC%EA%B0%84%2C%EC%83%81%ED%95%98%EC%B0%A8%2C%ED%94%BC%ED%82%B9%2C%ED%83%9D%EB%B0%B0%2C%EC%BF%A0%ED%8C%A1%2C%EC%A7%80%EA%B2%8C%EC%B0%A8%2C%EC%84%9D%EA%B0%84%2C%EB%B0%B0%EC%86%A1%2C%EB%B0%B0%EB%8B%AC%2C%EC%83%9D%EC%82%B0%EC%A7%81%2C%EA%B3%B5%EC%9E%A5%2C%EA%B1%B4%EC%84%A4" target="_blank" rel="noopener"><b>오후 파트</b><span>근무시간이 오후인 공고만</span></a>
+          <a class="" href="https://www.albamon.com/total-search?keyword=%EB%B3%91%EC%9B%90&amp;areas=B2000160,B2010090,B2010100,B2010110&amp;excludeKeywords=%EB%AC%BC%EB%A5%98%2C%EC%95%BC%EA%B0%84%2C%EC%83%81%ED%95%98%EC%B0%A8%2C%ED%94%BC%ED%82%B9%2C%ED%83%9D%EB%B0%B0%2C%EC%BF%A0%ED%8C%A1%2C%EC%A7%80%EA%B2%8C%EC%B0%A8%2C%EC%84%9D%EA%B0%84%2C%EB%B0%B0%EC%86%A1%2C%EB%B0%B0%EB%8B%AC%2C%EC%83%9D%EC%82%B0%EC%A7%81%2C%EA%B3%B5%EC%9E%A5%2C%EA%B1%B4%EC%84%A4" target="_blank" rel="noopener"><b>아주대병원 안 일</b><span>병원 안 매장·주차·단기</span></a>
+          <a class="" href="https://www.albamon.com/total-search?keyword=%ED%95%99%EC%9B%90&amp;areas=B2000160,B2010090,B2010100,B2010110&amp;excludeKeywords=%EB%AC%BC%EB%A5%98%2C%EC%95%BC%EA%B0%84%2C%EC%83%81%ED%95%98%EC%B0%A8%2C%ED%94%BC%ED%82%B9%2C%ED%83%9D%EB%B0%B0%2C%EC%BF%A0%ED%8C%A1%2C%EC%A7%80%EA%B2%8C%EC%B0%A8%2C%EC%84%9D%EA%B0%84%2C%EB%B0%B0%EC%86%A1%2C%EB%B0%B0%EB%8B%AC%2C%EC%83%9D%EC%82%B0%EC%A7%81%2C%EA%B3%B5%EC%9E%A5%2C%EA%B1%B4%EC%84%A4" target="_blank" rel="noopener"><b>학원·조교</b><span>광교 학원 조교·첨삭</span></a>
+          <a class="" href="https://www.albamon.com/total-search?keyword=%EC%9D%8C%EC%8B%9D%EC%A0%90&amp;areas=B2000160,B2010090,B2010100,B2010110&amp;excludeKeywords=%EB%AC%BC%EB%A5%98%2C%EC%95%BC%EA%B0%84%2C%EC%83%81%ED%95%98%EC%B0%A8%2C%ED%94%BC%ED%82%B9%2C%ED%83%9D%EB%B0%B0%2C%EC%BF%A0%ED%8C%A1%2C%EC%A7%80%EA%B2%8C%EC%B0%A8%2C%EC%84%9D%EA%B0%84%2C%EB%B0%B0%EC%86%A1%2C%EB%B0%B0%EB%8B%AC%2C%EC%83%9D%EC%82%B0%EC%A7%81%2C%EA%B3%B5%EC%9E%A5%2C%EA%B1%B4%EC%84%A4" target="_blank" rel="noopener"><b>음식점·식당</b><span>홀·주방 (서서 하는 일이 많음)</span></a>
+          <a class="alt" href="https://www.alba.co.kr/job/area/MainLocal?viewtype=L&amp;sidocd=031&amp;strAreaMulti=031%7C%7C%EC%88%98%EC%9B%90%EC%8B%9C%20%ED%8C%94%EB%8B%AC%EA%B5%AC%7C%7C%EC%9A%B0%EB%A7%8C%EB%8F%99%2C031%7C%7C%EC%88%98%EC%9B%90%EC%8B%9C%20%EC%98%81%ED%86%B5%EA%B5%AC%7C%7C%EC%9B%90%EC%B2%9C%EB%8F%99%2C031%7C%7C%EC%88%98%EC%9B%90%EC%8B%9C%20%EC%98%81%ED%86%B5%EA%B5%AC%7C%7C%ED%95%98%EB%8F%99%2C031%7C%7C%EC%88%98%EC%9B%90%EC%8B%9C%20%EC%98%81%ED%86%B5%EA%B5%AC%7C%7C%EC%9D%B4%EC%9D%98%EB%8F%99" target="_blank" rel="noopener"><b>알바천국 · 아주대·광교</b><span>동 단위 전체 목록 (위쪽 광고 주의)</span></a>
+          <a class="alt" href="https://www.daangn.com/kr/jobs/?in=%EC%9A%B0%EB%A7%8C1%EB%8F%99-1289" target="_blank" rel="noopener"><b>당근 알바 · 우만1동</b><span>아주대 삼거리 쪽</span></a>
+          <a class="alt" href="https://www.daangn.com/kr/jobs/?in=%EC%9B%90%EC%B2%9C%EB%8F%99-1298" target="_blank" rel="noopener"><b>당근 알바 · 원천동</b><span>아주대·광교호수공원 쪽</span></a>
+          <a class="alt" href="https://www.daangn.com/kr/jobs/?in=%EA%B4%91%EA%B5%901%EB%8F%99-1302" target="_blank" rel="noopener"><b>당근 알바 · 광교1동</b><span>광교 북쪽</span></a>
+          <a class="alt" href="https://www.daangn.com/kr/jobs/?in=%EA%B4%91%EA%B5%902%EB%8F%99-1303" target="_blank" rel="noopener"><b>당근 알바 · 광교2동</b><span>광교중앙역·갤러리아 쪽</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pub" style="padding-top:0">
+  <div class="wrap">
+    <div class="pubtop"><h2>공공기관 단기 일자리 모아보기</h2><span class="upd" id="pubupd"></span><button type="button" class="refbtn" id="pubref" hidden>지금 새로 모으기</button></div>
+    <p class="small" style="margin:-4px 0 14px">시청·구청·도서관·박물관·도시공사 등 게시판에서 채용 공고만 모았습니다. 제목을 누르면 그 공고가 열립니다. 합격자 발표·면접 안내 같은 글은 뺐습니다.</p>
+    <div class="ptabs" id="ptabs" role="tablist"></div>
+    <div class="popts">
+      <label><input type="checkbox" id="onlyShort"> 기간제·단시간만</label>
+      <label><input type="checkbox" id="showClosed"> 마감된 공고도 보기</label>
+    </div>
+    <ol class="plist" id="plist"></ol>
+    <p class="small" id="pempty" hidden>조건에 맞는 공고가 없습니다. ‘마감된 공고도 보기’를 켜 보세요.</p>
+    <details class="boards" data-g="suwon"><summary>수원시 공공기관 게시판 바로가기</summary><div class="links">
+          <a href="https://www.suwon.go.kr/web/saeallOfr/BD_ofrList.do?q_searchKey=SJ&amp;q_searchVal=%EA%B8%B0%EA%B0%84%EC%A0%9C" target="_blank" rel="noopener"><b>기간제 채용</b><span>시청·구청·보건소</span></a>
+          <a href="https://www.suwon.go.kr/web/saeallOfr/BD_ofrList.do?q_searchKey=SJ&amp;q_searchVal=%EC%B1%84%EC%9A%A9" target="_blank" rel="noopener"><b>채용 공고</b><span>고시·공고 게시판</span></a>
+          <a href="https://www.suwon.go.kr/web/board/BD_board.list.do?bbsCd=1153" target="_blank" rel="noopener"><b>일자리 소식</b><span>산하기관 채용 모음</span></a>
+          <a href="https://www.suwonudc.co.kr/PageLink.do?menuNo=050000&amp;subMenuNo=050400&amp;thirdMenuNo=050402&amp;link=forward:/cop/bbs/selectBoardList.do?bbsId=Nomal10_main&amp;tempParam1=&amp;" target="_blank" rel="noopener"><b>수원도시공사 채용</b><span>업무직·단시간근로자 등 전체</span></a>
+          <a href="https://www.suwonudc.co.kr/PageLink.do?menuNo=050000&amp;subMenuNo=050400&amp;thirdMenuNo=050402&amp;link=forward:/cop/bbs/selectBoardList.do?bbsId=Nomal10_main&amp;tempParam1=&amp;searchCnd=0&amp;searchWrd=%EA%B8%B0%EA%B0%84%EC%A0%9C" target="_blank" rel="noopener"><b>수원도시공사 기간제</b><span>특별교통수단 운전원 등</span></a>
+          <a href="https://www.swcf.or.kr/?p=116" target="_blank" rel="noopener"><b>수원문화재단 채용</b><span>운영직·기간제</span></a>
+    </div></details>
+    <details class="boards" data-g="yongin"><summary>용인시 공공기관 게시판 바로가기</summary><div class="links">
+          <a href="https://www.yongin.go.kr/user/web/empmntestinfo/BD_selectEmpmnTestInfoList.do?q_menu=1&amp;q_empmnType=1001&amp;q_searchCnType=1001&amp;q_searchVal=%EA%B8%B0%EA%B0%84%EC%A0%9C" target="_blank" rel="noopener"><b>기간제 채용</b><span>시청·구청·도서관·용인도시공사·용인문화재단</span></a>
+          <a href="https://www.yongin.go.kr/user/web/empmntestinfo/BD_selectEmpmnTestInfoList.do?q_menu=1&amp;q_empmnType=1001&amp;q_searchCnType=1001&amp;q_searchVal=%EB%8F%84%EC%84%9C%EA%B4%80" target="_blank" rel="noopener"><b>도서관 일자리</b><span>주말자료실·개관연장 등</span></a>
+          <a href="https://www.yongin.go.kr/user/web/empmntestinfo/BD_selectEmpmnTestInfoList.do?q_menu=1&amp;q_empmnType=1001&amp;q_searchCnType=1001&amp;q_searchVal=%EC%9E%AC%EB%8B%A8" target="_blank" rel="noopener"><b>산하 재단 채용</b><span>문화재단·청소년미래재단·장학재단</span></a>
+          <a href="https://www.yongin.go.kr/user/web/empmntestinfo/BD_selectEmpmnTestInfoList.do?q_menu=1&amp;q_empmnType=1001" target="_blank" rel="noopener"><b>채용 공고 전체</b><span>용인시와 산하기관 최신 목록</span></a>
+    </div></details>
+    <details class="boards" data-g="gyeonggi"><summary>경기도 공공기관 게시판 바로가기</summary><div class="links">
+          <a href="https://www.ggcf.kr/boards/bulletinBoards/articles?category=03&amp;keyword=%EC%B4%88%EB%8B%A8%EC%8B%9C%EA%B0%84" target="_blank" rel="noopener"><b>박물관 초단시간 근로자</b><span>경기도박물관·어린이박물관·백남준아트센터(기흥) 편의시설</span></a>
+          <a href="https://www.ggcf.kr/boards/bulletinBoards/articles?category=03&amp;keyword=%EA%B8%B0%EA%B0%84%EC%A0%9C" target="_blank" rel="noopener"><b>경기문화재단 기간제</b><span>박물관·미술관 기간제</span></a>
+          <a href="https://www.gg.go.kr/bbs/board.do?bsIdx=475&amp;menuId=1563&amp;searchCondition=SUBJECT&amp;searchKeyword=%EC%95%84%ED%8A%B8%EC%84%BC%ED%84%B0#keyfield=SUBJECT#keyword=%EC%95%84%ED%8A%B8%EC%84%BC%ED%84%B0" target="_blank" rel="noopener"><b>경기아트센터·경기국악원</b><span>공무직·기간제(주차원 등)</span></a>
+          <a href="https://www.gg.go.kr/bbs/board.do?bsIdx=475&amp;menuId=1563&amp;searchCondition=SUBJECT&amp;searchKeyword=%EA%B8%B0%EA%B0%84%EC%A0%9C#keyfield=SUBJECT#keyword=%EA%B8%B0%EA%B0%84%EC%A0%9C" target="_blank" rel="noopener"><b>경기도 공공기관 기간제</b><span>도 산하기관 전체 ‘기간제’</span></a>
+          <a href="https://www.gg.go.kr/bbs/board.do?bsIdx=475&amp;menuId=1563&amp;searchCondition=SUBJECT&amp;searchKeyword=%EB%8B%A8%EC%8B%9C%EA%B0%84#keyfield=SUBJECT#keyword=%EB%8B%A8%EC%8B%9C%EA%B0%84" target="_blank" rel="noopener"><b>경기도 공공기관 단시간</b><span>도 산하기관 ‘단시간근로자’</span></a>
+          <a href="https://www.gg.go.kr/bbs/board.do?bsIdx=476&amp;menuId=1564&amp;searchCondition=SUBJECT&amp;searchKeyword=%EA%B8%B0%EA%B0%84%EC%A0%9C#keyfield=SUBJECT#keyword=%EA%B8%B0%EA%B0%84%EC%A0%9C" target="_blank" rel="noopener"><b>경기도청 기간제</b><span>도청 옛청사 조경관리·문화유산돌봄 등</span></a>
+    </div></details>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>함께 보면 좋은 곳</h2>
+    <div class="links">
+      <a href="https://job.gg.go.kr/" target="_blank" rel="noopener"><b>잡아바 (경기도 일자리)</b><span>공공 시간제·단기 일자리</span></a>
+      <a href="https://www.work24.go.kr/" target="_blank" rel="noopener"><b>고용24</b><span>정부 일자리, 시간선택제</span></a>
+      <a href="https://www.vocationplus.com/shop/list.php?ca_id=10" target="_blank" rel="noopener"><b>영통여성경력온센터 교육</b><span>(구 영통새일센터) 베이비시터·병원동행매니저·ITQ 등 강좌</span></a>
+      <a href="https://www.suwon.go.kr/web/reserv/edu/list.do?q_categoryCode=79" target="_blank" rel="noopener"><b>수원여성인력개발센터 강좌 예약</b><span>수원시 통합예약 — 접수 상태가 함께 보임</span></a>
+      <a href="https://www.suwon.go.kr:22871/M000130/S001/fw/bbs/board/00008/list.do" target="_blank" rel="noopener"><b>팔달여성경력온센터 소식</b><span>(구 팔달새일센터) 직업교육훈련 교육생 모집</span></a>
+      <a href="https://www.suwon.go.kr:22871/M000149/S001/fw/bbs/board/00007/list.do" target="_blank" rel="noopener"><b>수원시 직업교육훈련</b><span>수원일자리센터 교육·참여자 모집</span></a>
+      <a href="https://www.yongin.go.kr/user/bbs/BD_selectBbsList.do?q_bbsCode=1215" target="_blank" rel="noopener"><b>용인 새일센터 소식</b><span>교육생 모집·찾아가는 취업교육·채용행사</span></a>
+      <a href="https://www.yongin.go.kr/home/job/womenJobCenter/jobTraining.jsp" target="_blank" rel="noopener"><b>용인 새일센터 직업교육훈련</b><span>2~3개월 과정 안내·선발 절차</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>매번 찾기 힘들면: 앱 알림 걸기</h2>
+    <ol class="steps">
+      <li><b>앱 설치</b>알바몬 앱을 Play 스토어·App Store에서 설치하고 가입합니다.</li>
+      <li><b>조건 넣기</b>지역(용인시 기흥구·수지구·처인구, 수원시 영통구 등)과 위의 검색어 하나, 근무기간 ‘단기’를 고릅니다.</li>
+      <li><b>알림 받기</b>그 조건을 저장하고 알림을 켜 두면, 새 공고가 올라올 때 휴대폰으로 알려 줍니다.</li>
+    </ol>
+    <p class="small">메뉴 이름은 앱 버전에 따라 조금 다를 수 있습니다. 알바천국 앱도 같은 방법으로 할 수 있습니다.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap two">
+    <div class="warn">
+      <h2 style="color:var(--coral)">이런 공고는 지원하지 마세요</h2>
+      <ul>
+        <li><b>현금 수거·서류 전달·외근 수금</b>: 보이스피싱 수거책일 수 있습니다. 모르고 해도 처벌받습니다.</li>
+        <li>통장·카드를 빌려 달라는 곳, ‘구매대행 후 리뷰’, 선입금·교육비 요구</li>
+        <li>일당이 너무 높고 일이 너무 쉬운 공고, 메신저로만 연락하는 곳</li>
+        <li>몸에 무리: 물류센터·피킹·상하차·택배·야간·석간 근무</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h2>알아 두면 좋은 것</h2>
+      <ul>
+        <li>공고 제목에 <b>단기, 2일, 하루</b>가 있는지 먼저 보세요.</li>
+        <li>하루 단위 일(일용직)은 보통 피부양자 자격에 영향이 적습니다. 한 곳에서 한 달 넘게 월 60시간 이상 일하면 직장 건강보험에 가입됩니다.</li>
+        <li>당근 알바는 검색이 부정확해서 동네 공고를 훑어보는 용도로만 두었습니다.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-top:0"><div class="wrap">추천 검색어는 2026년 12월 3일 알바몬·알바천국에 실제로 검색해 공고가 나오는 것으로 골랐습니다. 공공기관 공고는 위에 적힌 시각에 각 게시판에서 모은 것입니다. 공고와 조건은 각 사이트에서 직접 확인하세요.</div></footer>
+
+<script>window.PUB=/*PUBDATA*/null;</script>
+<script>
+{
+let P=window.PUB;
+const APP=!P&&/^https?:$/.test(location.protocol)&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const WEB=!P&&!APP&&/^https:$/.test(location.protocol);  // 인터넷 주소판: 서버가 모아 둔 jobs.json을 읽는다
+let busy=false;
+const G=[["suwon","수원시 공공기관"],["yongin","용인시 공공기관"],["gyeonggi","경기도 공공기관"]];
+const $=id=>document.getElementById(id);
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ps={g:"suwon",short:false,closed:false};
+try{const s=JSON.parse(localStorage.getItem("pubState")||"null");if(s){ps.g=s.g||ps.g;ps.short=!!s.short;ps.closed=!!s.closed}}catch(e){}
+const today=new Date();today.setHours(0,0,0,0);
+const md=s=>s?`${+s.slice(5,7)}/${+s.slice(8,10)}`:"";
+function dday(s){if(!s)return null;const d=new Date(s+"T00:00:00");return Math.round((d-today)/86400000)}
+function list(g){return (P&&P.groups&&P.groups[g])||[]}
+function isClosed(r){const n=dday(r.deadline);return r.closed||(n!==null&&n<0)}
+function render(){
+  if(busy)$("pubupd").textContent="게시판에서 공고를 모으는 중입니다…";
+  else if(!P)$("pubupd").textContent=APP?"공고를 불러오지 못했습니다. ‘지금 새로 모으기’를 눌러 보세요.":"공고 목록을 아직 불러오지 않았습니다";
+  else $("pubupd").textContent=`${P.updated} 기준`;
+  $("pubref").hidden=!APP;$("pubref").disabled=busy;$("pubref").textContent=busy?"모으는 중…":"지금 새로 모으기";
+  $("ptabs").innerHTML=G.map(([k,n])=>{const c=list(k).filter(r=>!isClosed(r)).length;return `<button type="button" role="tab" data-g="${k}" aria-selected="${ps.g===k}">${esc(n)}<em>${c}건</em></button>`}).join("");
+  $("onlyShort").checked=ps.short;$("showClosed").checked=ps.closed;
+  const rows=list(ps.g).filter(r=>(ps.closed||!isClosed(r))&&(!ps.short||r.short));
+  $("plist").innerHTML=rows.map(r=>{
+    const n=dday(r.deadline),cl=isClosed(r);
+    const url=/^https:\/\//.test(r.url)?r.url:"#";
+    const dl=r.deadline?`<b class="${!cl&&n<=3?"soon":""}">마감 ${md(r.deadline)}${cl?"":n===0?" (오늘)":` (D-${n})`}</b>`:(r.status?`<b>${esc(r.status)}</b>`:"");
+    return `<li class="${cl?"closed":""}"><a class="pt" href="${esc(url)}" target="_blank" rel="noopener">${esc(r.title)}</a>
+      <div class="pm"><span>${esc(r.org)}</span>${r.posted?`<span>게시 ${md(r.posted)}</span>`:""}${dl}${r.short?'<span class="tag short">기간제·단시간</span>':""}${ps.g==="gyeonggi"&&r.near?'<span class="tag near">수원·용인 근처</span>':""}${cl?'<span class="tag cl">마감</span>':""}</div></li>`}).join("");
+  $("pempty").hidden=rows.length>0;
+  const hg=list("haenggung").filter(r=>ps.hgc||!isClosed(r));
+  $("hgClosed").checked=!!ps.hgc;
+  $("hglist").innerHTML=hg.map(r=>{const n=dday(r.deadline),cl=isClosed(r);const url=/^https:\/\//.test(r.url)?r.url:"#";
+    const dl=r.deadline?`<b class="${!cl&&n<=3?"soon":""}">마감 ${md(r.deadline)}${cl?"":n===0?" (오늘)":` (D-${n})`}</b>`:"";
+    return `<li class="${cl?"closed":""}"><a class="pt" href="${esc(url)}" target="_blank" rel="noopener">${esc(r.title)}</a><div class="pm"><span>${esc(r.org)}</span>${r.posted?`<span>게시 ${md(r.posted)}</span>`:""}${dl}${r.short?'<span class="tag short">기간제·단시간</span>':""}${cl?'<span class="tag cl">마감</span>':""}</div></li>`}).join("");
+  $("hgempty").hidden=hg.length>0||busy;
+  document.querySelectorAll("details.boards").forEach(d=>d.hidden=d.dataset.g!==ps.g);
+  try{localStorage.setItem("pubState",JSON.stringify(ps))}catch(e){}
+}
+$("ptabs").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(b){ps.g=b.dataset.g;render()}});
+$("onlyShort").addEventListener("change",e=>{ps.short=e.target.checked;render()});
+$("showClosed").addEventListener("change",e=>{ps.closed=e.target.checked;render()});
+$("hgClosed").addEventListener("change",e=>{ps.hgc=e.target.checked;render()});
+async function load(force){
+  busy=true;render();
+  try{const r=WEB?await fetch("jobs.json?t="+Date.now(),{cache:"no-store"}):await fetch(force?"/api/refresh":"/api/jobs",{method:force?"POST":"GET"});if(r.ok)P=await r.json()}catch(e){}
+  busy=false;render();
+}
+$("pubref").addEventListener("click",()=>{if(!busy)load(true)});
+render();
+if(APP||WEB)load(false);
+}
+</script>
+<script>
+{
+const REG={both:{label:"기흥+영통",codes:"B310,B201",alba:"031||용인시 기흥구||,031||수원시 영통구||",desc:"용인 기흥구 + 수원 영통구"},yi:{label:"용인 전체",codes:"B310,B311,B312",alba:"031||용인시 기흥구||,031||용인시 수지구||,031||용인시 처인구||",desc:"용인 기흥구·수지구·처인구"},gh:{label:"기흥",codes:"B310",alba:"031||용인시 기흥구||",desc:"용인 기흥구"},sj:{label:"수지",codes:"B311",alba:"031||용인시 수지구||",desc:"용인 수지구"},ci:{label:"처인",codes:"B312",alba:"031||용인시 처인구||",desc:"용인 처인구"},yt:{label:"영통",codes:"B201",alba:"031||수원시 영통구||",desc:"수원 영통구"},sw:{label:"수원 전체",codes:"B180,B190,B200,B201",alba:"031||수원시 권선구||,031||수원시 영통구||,031||수원시 장안구||,031||수원시 팔달구||",desc:"수원시 4개 구"},all:{label:"용인+수원",codes:"B310,B311,B312,B180,B190,B200,B201",alba:"031||용인시 기흥구||,031||용인시 수지구||,031||용인시 처인구||,031||수원시 권선구||,031||수원시 영통구||,031||수원시 장안구||,031||수원시 팔달구||",desc:"용인 3개 구 + 수원 4개 구"}};
+const PRESETS=[
+  {id:"office",name:"사무보조",desc:"앉아서 하는 서류·정리 일",am:"사무보조",al:"사무보조"},
+  {id:"desk",name:"안내·접수",desc:"병원·매장 안내 데스크",am:"안내",al:"접수"},
+  {id:"morning",name:"오전 파트",desc:"근무시간이 오전인 공고만",am:"오전",al:"오전",wt:"AM"},
+  {id:"afternoon",name:"오후 파트",desc:"근무시간이 오후인 공고만",am:"오후",al:"오후",wt:"PM"},
+  {id:"short",name:"단기 일",desc:"하루~몇 주짜리 매장·행사 일",am:"단기",al:"단기"},
+  {id:"expo",name:"전시·행사",desc:"수원컨벤션센터·백화점 행사",am:"전시",al:"행사"},
+  {id:"promo",name:"판촉·시식",desc:"마트 시식·판촉 하루 일",am:"판촉",al:"판촉"},
+  {id:"care",name:"어르신 돌봄",desc:"노인맞춤돌봄·말벗 (자격 우대)",am:"돌봄",al:"돌봄"},
+  {id:"tutor",name:"학원 조교",desc:"수업 보조·채점·질문 받기",am:"조교",al:"조교"},
+  {id:"remote",name:"재택",desc:"집에서 하는 일 (보험·다단계 주의)",am:"재택",al:"재택"}];
+const EXCL="물류,야간,상하차,피킹,택배,쿠팡,지게차,석간,배송,배달,생산직,공장,건설";
+const SHORTP="ONE_DAY,LESS_THAN_ONE_WEEK,ONE_WEEK_TO_ONE_MONTH";
+const st={region:"both",preset:"office",own:"",ex:true,sp:false};
+try{const s=JSON.parse(localStorage.getItem("albaSearch2")||"null");if(s&&REG[s.region]){st.region=s.region;st.preset=s.preset||st.preset;st.own=s.own||"";st.ex=s.ex!==false;st.sp=!!s.sp}}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const E=encodeURIComponent;
+function render(){
+  $("region").innerHTML=Object.entries(REG).map(([k,v])=>`<button type="button" data-r="${k}" aria-pressed="${st.region===k}">${esc(v.label)}</button>`).join("");
+  $("cards").innerHTML=PRESETS.map(p=>`<button type="button" class="card" data-p="${p.id}" aria-pressed="${!st.own&&st.preset===p.id}"><b>${esc(p.name)}</b><span>${esc(p.desc)}</span></button>`).join("");
+  const p=PRESETS.find(x=>x.id===st.preset)||PRESETS[0];
+  const amKw=st.own||p.am, alKw=st.own||p.al, r=REG[st.region];
+  $("q").textContent=st.own||p.name;
+  $("where").textContent=r.desc;
+  // 오전 파트는 글자 검색이 아니라 알바몬의 근무시간대(오전) 필터로 찾는다
+  const amBase=(!st.own&&p.wt)?`https://www.albamon.com/jobs/area?areas=${r.codes}&workTimeTypes=${p.wt}`:`https://www.albamon.com/total-search?keyword=${E(amKw)}&areas=${r.codes}`;
+  const amUrl=amBase+(st.ex?`&excludeKeywords=${E(EXCL)}`:"")+(st.sp?`&workPeriodTypes=${SHORTP}`:"");
+  $("optEx").checked=st.ex;$("optSp").checked=st.sp;
+  const btns=[[`알바몬`,st.ex?`동네·힘든 일 뺌`:`동네 공고만`,amUrl,""],
+    [`알바천국`,`동네 공고만`,`https://www.alba.co.kr/job/area/MainLocal?viewtype=L&sidocd=031&strAreaMulti=${E(r.alba)}&schIncludeText=${E(alKw)}`,"alt"]];
+  $("go").innerHTML=btns.map(([n,s,u,c])=>`<a class="${c}" href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}<em>${esc(s)}</em></a>`).join("");
+  try{localStorage.setItem("albaSearch2",JSON.stringify(st))}catch(e){}
+}
+document.addEventListener("click",ev=>{
+  const r=ev.target.closest("[data-r]");if(r){st.region=r.dataset.r;render();return}
+  const c=ev.target.closest("[data-p]");if(c){st.preset=c.dataset.p;st.own="";render();if(matchMedia("(max-width:879px)").matches)$("q").scrollIntoView({behavior:"smooth",block:"center"})}
+});
+function addOwn(){const v=$("ownkw").value.trim();if(!v)return;st.own=v;render()}
+$("optEx").addEventListener("change",e=>{st.ex=e.target.checked;render()});
+$("optSp").addEventListener("change",e=>{st.sp=e.target.checked;render()});
+$("ownbtn").addEventListener("click",addOwn);
+$("ownkw").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addOwn()}});
+if(st.own){$("ownkw").value=st.own;$("ownbox").open=true}
+render();
+}
+</script>
